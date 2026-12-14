@@ -1,9 +1,15 @@
 from embeddings.embedding_model import EmbeddingModel
 from retriever.retriever import Retriever
+from chunking.chunker import Chunker
+
 #Initialize embedding model
 embedding_model=EmbeddingModel()
+
 #Initialize retriever model
 retriever=Retriever(embedding_model)
+
+#Initialize chunker model
+chunker=Chunker()
 
 #Sample sentences
 documents=[
@@ -13,13 +19,17 @@ documents=[
     "Python is a popular programming language."
 ]
 
+chunks=[]
+for doc in documents:
+    chunks.extend(chunker.split_text(doc))
+
 #add documents to retriever
-retriever.add_documents(documents)
+retriever.add_documents(chunks)
 
 #add your query
 query="What is a Retrieval Augumented Generated?"
 
-results=retriever.retrieve(query,1)
+results=retriever.retrieve(query,4)
 print("Query: ",query)
 print("Our results: ")
 for index,result in enumerate(results):
