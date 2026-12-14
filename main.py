@@ -1,20 +1,26 @@
 from embeddings.embedding_model import EmbeddingModel
-
-
+from retriever.retriever import Retriever
+#Initialize embedding model
 embedding_model=EmbeddingModel()
+#Initialize retriever model
+retriever=Retriever(embedding_model)
 
 #Sample sentences
-sentences=[
+documents=[
     "Machine learning helps computers learn from data.",
-    "RAG stands for Retrieval Augmented Generated."
-    "Embeddings convert text into numerical vectors."
+    "RAG stands for Retrieval Augmented Generated.",
+    "Embeddings convert text into numerical vectors.",
     "Python is a popular programming language."
 ]
 
-#Generate embeddings
-embeddings=embedding_model.generate_embeddings(sentences)
+#add documents to retriever
+retriever.add_documents(documents)
 
-#display results
-for sentence, embedding in zip(sentences,embeddings):
-    print("sentence : ",sentence, "embedding shape : ", embedding.shape, " first 5 values: ", embeddings[:5])
-print("successful")
+#add your query
+query="What is a Retrieval Augumented Generated?"
+
+results=retriever.retrieve(query,1)
+print("Query: ",query)
+print("Our results: ")
+for index,result in enumerate(results):
+    print(f"{index+1}. {result["document"]} : {result["similarity"]}")
