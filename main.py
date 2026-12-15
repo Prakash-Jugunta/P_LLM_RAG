@@ -33,14 +33,28 @@ retriever.add_documents(chunks)
 query="What is a Retrieval Augumented Generated?"
 
 results=retriever.retrieve(query,2)
-print(results)
+
 context="\n".join(
     result['document'] for result in results
 )
 
 answer=llm.generate(context,query)
-print("Query: ",query)
-print("Our results: ")
-print("\nUser Query:", query)
-print("\nRetrieved Context:", context)
-print("\nGenerated Answer:", answer)
+while True:
+    query=input("Ask question (type 'exit' to come out)\n")
+    if query.lower()=='exit':
+        print("Goodbye!")
+        break
+    results=retriever.retrieve(query,top_k=3)
+    # Build context
+    context = "\n".join(
+        result["document"] for result in results
+    )
+
+    # Generate answer
+    answer = llm.generate(context, query)
+
+    print("\nAnswer:", answer)
+
+    print("sources:")
+    for index, result in enumerate(results, start=1):
+        print(f"{index}. {result["document"]}")
