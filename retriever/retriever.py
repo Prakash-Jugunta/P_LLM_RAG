@@ -1,5 +1,6 @@
 import numpy as np
 from sklearn.metrics.pairwise import cosine_similarity
+from vector_store.vector_store import VectorStore
 
 class Retriever:
     def __init__(self, embedding_model):
@@ -19,18 +20,8 @@ class Retriever:
     def retrieve(self, query, top_k=1):
 
         query_embedding=self.embedding_model.generate_embedding(query)
-        #calculate the cosine similarity
-        similarities=cosine_similarity(
-            [query_embedding],
-            self.document_embeddings
-        )[0]
-        print("Log: ",similarities)
-        top_indices=np.argsort(similarities)[::-1][:top_k]
-        #collect the most relevant documents
-        results=[]
-        for index in top_indices:
-            results.append({
-                "document":self.documents[index],
-                "similarity": float(similarities[index])
-            })
+
+        vectorStore=VectorStore()
+        vectorStore.add(self.documents,self.document_embeddings)
+        results=vectorStore.retreive(query_embedding)
         return results
