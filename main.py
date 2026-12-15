@@ -1,7 +1,7 @@
 from embeddings.embedding_model import EmbeddingModel
 from retriever.retriever import Retriever
 from chunking.chunker import Chunker
-
+from generator.llm import LLMGenerator
 #Initialize embedding model
 embedding_model=EmbeddingModel()
 
@@ -10,6 +10,9 @@ retriever=Retriever(embedding_model)
 
 #Initialize chunker model
 chunker=Chunker()
+
+#Initialize LLM 
+llm=LLMGenerator()
 
 #Sample sentences
 documents=[
@@ -29,8 +32,15 @@ retriever.add_documents(chunks)
 #add your query
 query="What is a Retrieval Augumented Generated?"
 
-results=retriever.retrieve(query,4)
+results=retriever.retrieve(query,2)
+print(results)
+context="\n".join(
+    result['document'] for result in results
+)
+
+answer=llm.generate(context,query)
 print("Query: ",query)
 print("Our results: ")
-for index,result in enumerate(results):
-    print(f"{index+1}. {result["document"]} : {result["similarity"]}")
+print("\nUser Query:", query)
+print("\nRetrieved Context:", context)
+print("\nGenerated Answer:", answer)

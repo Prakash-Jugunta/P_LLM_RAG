@@ -1,11 +1,10 @@
-import numpy as np
-from sklearn.metrics.pairwise import cosine_similarity
 from vector_store.vector_store import VectorStore
 
 class Retriever:
     def __init__(self, embedding_model):
         self.embedding_model=embedding_model
-
+        dimension=len(embedding_model.generate_embedding("test"))
+        self.vectorStore=VectorStore(dimension)
         #store the original_documents
         self.documents=[]
 
@@ -16,12 +15,10 @@ class Retriever:
         self.document_embeddings=(
             self.embedding_model.generate_embeddings(documents)
         )
+        self.vectorStore.add(self.documents,self.document_embeddings)
         print(f"Succcessfully added {len(documents)} documents!")
     def retrieve(self, query, top_k=1):
 
         query_embedding=self.embedding_model.generate_embedding(query)
-
-        vectorStore=VectorStore()
-        vectorStore.add(self.documents,self.document_embeddings)
-        results=vectorStore.retreive(query_embedding)
+        results=self.vectorStore.retreive(query_embedding,top_k)
         return results

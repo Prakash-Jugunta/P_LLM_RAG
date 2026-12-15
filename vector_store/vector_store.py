@@ -1,23 +1,34 @@
 from sklearn.metrics.pairwise import cosine_similarity
+import faiss
 import numpy as np
 class VectorStore:
-    def __init__(self):
+    def __init__(self, dimension):
         self.documents=[]
-        self.embeddings=[]
+        self.index=faiss.IndexFlatIP(dimension)
     def add(self, documents, embeddings):
         self.documents.extend(documents)
-        self.embeddings.extend(embeddings)
+
+        embeddings=np.array(embeddings,dtype=np.float32)
+
+        # Normalize embeddings for cosine similarity
+        faiss.normalize_L2(embeddings)
+        self.index.add(embeddings)
+        
     def retreive(self, query_embedding,top_k=5):
         #calculate_similarity
-        similarities=cosine_similarity(
+        query_embedding=np.array(
             [query_embedding],
-            self.embeddings
-        )[0]
-        top_indices=np.argsort(similarities)[::-1][:top_k]
+            dtype=np.float32
+        )
+        faiss.normalize_L2(query_embedding)
+        similarities, indices = self.index.search(
+            query_embedding,
+            min(top_k, len(self.documents))
+        )
         results=[]
-        for index in top_indices:
+        for similarity, index in zip(similarities[0],indices[0]):
             results.append({
                 "document":self.documents[index],
-                "similarity":similarities[index]
+                "similarity":float(similarity)
             })
         return results

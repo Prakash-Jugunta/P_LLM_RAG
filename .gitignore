@@ -1,3 +1,7 @@
 #folder
 .venv
 __pycache__
+.venv-faiss
+
+#files
+.env
