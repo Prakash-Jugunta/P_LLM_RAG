@@ -1,0 +1,3 @@
+Machine learning helps computers learn from data.
+RAG stands for Retrieval Augmented Generation.
+Embeddings convert text into numerical vectors.
