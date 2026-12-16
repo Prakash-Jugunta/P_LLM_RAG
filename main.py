@@ -20,13 +20,15 @@ chunker=Chunker()
 llm=LLMGenerator()
 
 #Sample sentences
-documents=[documentLoader.load("additional_resources/2027 IEDP JD FTE.pdf")]
-print("extracted text : ",documents)
+documents = documentLoader.load_directory(
+    "E:/Skill/LLM & RAG/additional_resources/rag_sample_pdfs"
+)
 
 chunks=[]
 for doc in documents:
-    chunks.extend(chunker.split_text(doc))
-# print("chunks : ",len(chunks),chunks)
+    chunks.extend(chunker.split_text(doc["text"]))
+print("chunks : ",len(chunks))
+# print(chunks)
 #add documents to retriever
 retriever.add_documents(chunks)
 while True:
@@ -36,6 +38,7 @@ while True:
         print("Goodbye!")
         break
     results=retriever.retrieve(query,top_k=3)
+    # print("results : ", results)
     # Build context
     context = "\n".join(
         result["document"] for result in results

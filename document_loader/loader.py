@@ -27,3 +27,24 @@ class DocumentLoader:
     
     def load_txt(self,file_path):
         return file_path.read_text(encoding="utf-8")
+    def load_directory(self, directory_path):
+        directory=Path(directory_path)
+        if not directory.exists():
+            raise FileNotFoundError(f"Directory not found: {directory}")
+        documents=[]
+        for file_path in directory.iterdir():
+            if file_path.is_file() and file_path.suffix.lower() in [".pdf",".txt"]:
+                text=self.load(file_path)
+                documents.append({
+                    "source":file_path.name,
+                    "text":text
+                })
+        print("\nDocuments loaded:")
+
+        for doc in documents:
+            print(f"File: {doc['source']}")
+            print(f"Characters: {len(doc['text'])}")
+            print("-" * 40)
+        return documents
+        
+            
