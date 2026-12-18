@@ -8,7 +8,10 @@ class DocumentLoader:
         file_path=Path(file_path)
         if not file_path.exists():
             raise FileNotFoundError(f"File not found: {file_path}")
-
+        
+        #If the path leads to a directory
+        if file_path.is_dir():
+            return self.load_directory(file_path)
         extension=file_path.suffix
         if extension==".pdf":
             return self.load_pdf(file_path)
@@ -23,18 +26,21 @@ class DocumentLoader:
             text=page.extract_text()
             if text:
                 extracted_text.append(text)
-        return "\n".join(extracted_text)
+        # return "\n".join(extracted_text)
+        return [{"source":file_path.name, "text":"\n".join(extracted_text)}]
     
     def load_txt(self,file_path):
-        return file_path.read_text(encoding="utf-8")
+        # return file_path.read_text(encoding="utf-8")
+        return [{"source":file_path.name, "text":file_path.read_text(encoding="utf-8")}]
     def load_directory(self, directory_path):
-        directory=Path(directory_path)
+        # directory=Path(directory_path)
+        directory=directory_path
         if not directory.exists():
             raise FileNotFoundError(f"Directory not found: {directory}")
         documents=[]
         for file_path in directory.iterdir():
             if file_path.is_file() and file_path.suffix.lower() in [".pdf",".txt"]:
-                text=self.load(file_path)
+                text=self.load(file_path)[0]["text"]
                 documents.append({
                     "source":file_path.name,
                     "text":text

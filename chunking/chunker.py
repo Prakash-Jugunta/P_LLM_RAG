@@ -6,7 +6,6 @@ class Chunker:
         words=text.split()
         chunks=[]
         start=0
-
         while start<len(words):
             end=start+self.chunk_size
             chunk=" ".join(words[start:end])
