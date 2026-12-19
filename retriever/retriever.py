@@ -9,13 +9,12 @@ class Retriever:
         self.documents=[]
 
         #Store document embeddings
-        self.document_embeddings=None
+        self.document_embeddings=[]
     def add_documents(self, documents):
-        self.documents=documents
-        self.document_embeddings=(
-            self.embedding_model.generate_embeddings(documents)
-        )
-        self.vectorStore.add(self.documents,self.document_embeddings)
+        self.documents.extend(documents)
+        embeddings=self.embedding_model.generate_embeddings(documents)
+        self.document_embeddings.extend(embeddings)
+        self.vectorStore.add(documents,embeddings)
         print(f"Succcessfully added {len(documents)} documents!")
     def retrieve(self, query, top_k=1):
 
