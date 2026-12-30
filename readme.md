@@ -63,10 +63,22 @@ source .venv/bin/activate
 ### Install dependencies
 
 ```bash
-python -m pip install -e ".[dev,local-models]"
+python -m pip install -r requirements.txt
 ```
 
-Leave out `local-models` if you only want to try the offline test providers.
+The application code lives in `src/`, so add it to `PYTHONPATH` in each terminal you use.
+
+Windows:
+
+```powershell
+$env:PYTHONPATH="src"
+```
+
+macOS / Linux:
+
+```bash
+export PYTHONPATH=src
+```
 
 ### Configure environment variables
 
@@ -126,13 +138,8 @@ Open http://127.0.0.1:5173. Vite forwards `/api` requests to the backend.
 ### Optional services
 
 ```bash
-# MCP server
-python -m pip install -e ".[mcp]"
+# MCP server (requires the mcp package)
 python -m rag_platform.mcp_server.server
-
-# Streamlit UI (alternative client)
-python -m pip install -e ".[ui]"
-python -m streamlit run src/rag_platform/ui/streamlit_app.py
 ```
 
 Run the full backend stack (API, Celery worker, PostgreSQL, Redis) with Docker Compose. This stack reads `.env.example`, so it uses the offline test providers by default.
@@ -171,14 +178,13 @@ rag-platform/
 │   ├── observability/          # Logging, metrics, tracing
 │   ├── retriever/              # Retrieval strategies and reranking
 │   ├── storage/                # Local and S3 file storage
-│   ├── ui/                     # Streamlit client
 │   ├── vector_store/           # pgvector and full-text search
 │   └── config.py
 ├── tests/                      # Unit and integration tests
 ├── .env.example
 ├── .gitignore
 ├── Makefile
-└── pyproject.toml
+└── requirements.txt
 ```
 
 ## 3. Implemented Modules
@@ -298,7 +304,7 @@ fix/retriever-bug
 
 - Always work on a separate feature branch.
 - Keep API keys and secrets out of version control.
-- Update `pyproject.toml` or `frontend/package.json` whenever dependencies change.
+- Update `requirements.txt` or `frontend/package.json` whenever dependencies change.
 - Add an Alembic migration whenever the database schema changes.
 - Re-index existing documents after changing the embedding model.
 - Run the tests and `npm run build` before opening a PR.
