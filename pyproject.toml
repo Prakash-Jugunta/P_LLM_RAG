@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "rag-platform"
 version = "1.0.0"
 description = "Production-oriented Document Intelligence & RAG Platform with Postgres+pgvector, hybrid retrieval, citations, and evaluation."
-readme = "README.md"
+readme = "readme.md"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115.0",
