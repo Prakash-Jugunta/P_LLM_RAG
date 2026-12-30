@@ -1,7 +1,31 @@
-#folder
-.venv
-__pycache__
-.venv-faiss
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
 
-#files
+# Environment & secrets
 .env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Local data & artifacts
+data/
+uploads/
+eval/results/*.json
+eval/results/*.md
+!eval/results/.gitkeep
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
