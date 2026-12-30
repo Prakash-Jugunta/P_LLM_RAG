@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-platform"
+version = "1.0.0"
+description = "Production-oriented Document Intelligence & RAG Platform with Postgres+pgvector, hybrid retrieval, citations, and evaluation."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "sqlalchemy>=2.0.35",
+    "psycopg[binary]>=3.2.0",
+    "pgvector>=0.3.6",
+    "alembic>=1.14.0",
+    "pymupdf>=1.24.10",
+    "python-docx>=1.1.2",
+    "pyjwt>=2.9.0",
+    "bcrypt>=4.2.0",
+    "python-multipart>=0.0.12",
+    "celery>=5.4.0",
+    "redis>=5.2.0",
+    "prometheus-client>=0.21.0",
+    "httpx>=0.27.0",
+    "tenacity>=9.0.0",
+    "openai>=1.55.0",
+    "google-genai>=1.0.0",
+    "boto3>=1.35.0",
+]
+
+[project.optional-dependencies]
+local-models = [
+    "sentence-transformers>=3.2.0",
+]
+ui = [
+    "streamlit>=1.40.0",
+    "requests>=2.32.0",
+]
+mcp = [
+    "mcp>=1.2.0",
+]
+observability = [
+    "opentelemetry-api>=1.28.0",
+    "opentelemetry-sdk>=1.28.0",
+    "opentelemetry-instrumentation-fastapi>=0.49b0",
+    "opik>=1.0.0",
+]
+eval = [
+    "ragas>=0.2.0",
+    "deepeval>=1.5.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+    "bandit>=1.7.10",
+    "pip-audit>=2.7.3",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "eval", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-v --tb=short"

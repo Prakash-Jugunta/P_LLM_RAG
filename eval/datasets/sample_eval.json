@@ -1,0 +1,135 @@
+{
+  "dataset_name": "sample_pdfs_v1",
+  "description": "Evaluation questions over the 3 bundled sample PDFs, including unanswerable cases for abstention testing.",
+  "questions": [
+    {
+      "id": "ml_1",
+      "question": "What is overfitting and how can it be reduced?",
+      "expected_evidence": [
+        {
+          "filename": "01_machine_learning_basics.pdf",
+          "page": 3
+        }
+      ],
+      "reference_answer": "Overfitting happens when a model learns noise in training data that does not generalize; more representative data, regularization, and early stopping help reduce it.",
+      "answerable": true
+    },
+    {
+      "id": "ml_2",
+      "question": "What is the difference between classification and regression in supervised learning?",
+      "expected_evidence": [
+        {
+          "filename": "01_machine_learning_basics.pdf",
+          "page": 2
+        }
+      ],
+      "reference_answer": "Classification predicts a category such as spam or not spam, whereas regression predicts a numerical value such as house price.",
+      "answerable": true
+    },
+    {
+      "id": "ml_3",
+      "question": "In machine learning, what are a feature and a label?",
+      "expected_evidence": [
+        {
+          "filename": "01_machine_learning_basics.pdf",
+          "page": 1
+        }
+      ],
+      "reference_answer": "A feature is an input property used by a model, and a label is the expected answer for a training example in supervised learning.",
+      "answerable": true
+    },
+    {
+      "id": "rag_1",
+      "question": "What does Retrieval-Augmented Generation (RAG) combine and what is its basic flow?",
+      "expected_evidence": [
+        {
+          "filename": "02_rag_and_embeddings.pdf",
+          "page": 1
+        }
+      ],
+      "reference_answer": "RAG combines information retrieval with text generation: collect documents, split into chunks, convert into embeddings, store in a vector index, retrieve relevant chunks, and pass to an LLM.",
+      "answerable": true
+    },
+    {
+      "id": "rag_2",
+      "question": "How does cosine similarity work with embeddings and what is FAISS?",
+      "expected_evidence": [
+        {
+          "filename": "02_rag_and_embeddings.pdf",
+          "page": 2
+        }
+      ],
+      "reference_answer": "Cosine similarity compares the angle between two vectors where a larger value indicates greater semantic similarity. FAISS is a library for efficient similarity search over dense vectors.",
+      "answerable": true
+    },
+    {
+      "id": "rag_3",
+      "question": "Why is chunk overlap used when splitting documents?",
+      "expected_evidence": [
+        {
+          "filename": "02_rag_and_embeddings.pdf",
+          "page": 3
+        }
+      ],
+      "reference_answer": "Overlap repeats a small portion of neighboring text so important information near a chunk boundary is less likely to be separated.",
+      "answerable": true
+    },
+    {
+      "id": "py_1",
+      "question": "How are modules and packages organized in Python?",
+      "expected_evidence": [
+        {
+          "filename": "03_python_and_apis.pdf",
+          "page": 1
+        }
+      ],
+      "reference_answer": "A Python module is a file containing Python code, and a package organizes related modules commonly using a directory with an __init__.py file.",
+      "answerable": true
+    },
+    {
+      "id": "py_2",
+      "question": "What does FileNotFoundError indicate and what library provides the Path class?",
+      "expected_evidence": [
+        {
+          "filename": "03_python_and_apis.pdf",
+          "page": 2
+        }
+      ],
+      "reference_answer": "Python's pathlib library provides the Path class, and FileNotFoundError indicates that a requested file could not be found.",
+      "answerable": true
+    },
+    {
+      "id": "py_3",
+      "question": "What are the common HTTP methods used in web APIs?",
+      "expected_evidence": [
+        {
+          "filename": "03_python_and_apis.pdf",
+          "page": 3
+        }
+      ],
+      "reference_answer": "GET retrieves information, POST submits data or creates a resource, PUT replaces a resource, and DELETE removes a resource.",
+      "answerable": true
+    },
+    {
+      "id": "unans_1",
+      "question": "What is the quarterly revenue of Acme Robotics in Q4 2029?",
+      "expected_evidence": [],
+      "reference_answer": "",
+      "answerable": false
+    },
+    {
+      "id": "unans_2",
+      "question": "Which Kubernetes ingress controller is recommended for bare-metal clusters?",
+      "expected_evidence": [],
+      "reference_answer": "",
+      "answerable": false
+    },
+    {
+      "id": "unans_3",
+      "question": "What temperature should sourdough bread be baked at in a Dutch oven?",
+      "expected_evidence": [],
+      "reference_answer": "",
+      "answerable": false
+    }
+  ]
+}
